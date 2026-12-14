@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="description" content="Selecione as opções da Camiseta Explorer da Novanity, adicione ao carrinho e revise seu pedido no site." />
+    <title>Camiseta Explorer — Novanity</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header site-header--product" data-header>
+      <a class="brand" href="index.html#inicio" aria-label="Novanity — início">NOVANITY<span>®</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+      <nav class="navigation" id="primary-navigation" aria-label="Navegação principal" data-navigation>
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a class="is-active" href="index.html#loja" aria-current="page">Vestuário</a>
+        <a href="index.html#entrega">Entrega</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main id="conteudo" data-page="product">
+      <nav class="product-breadcrumb page-width" aria-label="Trilha de navegação">
+        <a href="index.html#inicio">Início</a><span aria-hidden="true">/</span>
+        <a href="index.html#loja">Vestuário</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Camiseta Explorer</span>
+      </nav>
+      <article
+        class="product-detail page-width"
+        data-component="product-detail"
+        data-product-id="camiseta-explorer"
+        data-product-sku="EC-001"
+        data-product-name="Camiseta Explorer"
+        data-product-price=""
+        data-product-colors=""
+        data-product-sizes=""
+        data-product-stock=""
+      >
+        <figure class="product-detail__visual">
+          <div class="product-detail__image">
+            <img
+              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+              srcset="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=700&amp;q=80 700w, https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=1100&amp;q=85 1100w"
+              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1184px) 50vw, 560px"
+              alt="Camiseta em tom neutro, imagem ilustrativa"
+              fetchpriority="high"
+            />
+            <span class="product-detail__image-index">EC / 001</span>
+          </div>
+          <figcaption>Imagem ilustrativa.</figcaption>
+        </figure>
+        <div class="product-detail__info">
+          <p class="section-kicker">EXPLORER COLLECTION / VESTUÁRIO</p>
+          <p class="product-detail__sku">REF. <span data-product-sku>EC-001</span></p>
+          <h1 class="product-detail__title" data-product-title>Camiseta Explorer</h1>
+          <p class="product-detail__price" data-product-price-display>Preço a definir</p>
+          <p class="product-detail__availability" data-product-status aria-live="polite">
+            <span aria-hidden="true"></span><span data-product-status-text>Cadastro do produto pendente</span>
+          </p>
+          <p class="product-detail__description" data-product-description>
+            Uma peça da Explorer Collection, criada para acompanhar você dentro e fora de campo.
+            Selecione as opções disponíveis e adicione ao carrinho para revisar seu pedido.
+          </p>
+          <div class="product-detail__purchase" data-product-options>
+            <div class="product-detail__selection">
+              <label for="product-color">Cor</label>
+              <select id="product-color" name="color" data-product-color disabled>
+                <option value="">Cores a definir</option>
+              </select>
+            </div>
+            <div class="product-detail__selection">
+              <label for="product-size">Tamanho</label>
+              <select id="product-size" name="size" data-product-size disabled>
+                <option value="">Tamanhos a definir</option>
+              </select>
+            </div>
+            <div class="product-detail__selection product-detail__quantity">
+              <label for="product-quantity">Quantidade</label>
+              <input id="product-quantity" name="quantity" type="number" min="1" step="1" value="1" inputmode="numeric" data-product-quantity />
+            </div>
+          </div>
+          <p class="product-detail__selection-note" data-product-config-message aria-live="polite">
+            O cadastro precisa de preço, cores e tamanhos para liberar a compra.
+          </p>
+          <button class="button button--primary product-detail__cta" type="button" data-add-to-cart disabled>
+            Adicionar ao carrinho <span aria-hidden="true">+</span>
+          </button>
+          <p class="product-detail__checkout-note">Carrinho local para revisão. Nenhuma cobrança será feita nesta etapa.</p>
+          <a class="product-detail__back" href="index.html#loja">← Voltar para a coleção</a>
+        </div>
+      </article>
+      <section class="product-cart page-width" aria-labelledby="cart-title" data-cart-section hidden>
+        <div class="product-cart__heading">
+          <div>
+            <p class="section-kicker">REVISÃO DO PEDIDO</p>
+            <h2 class="section-title" id="cart-title">Seu carrinho</h2>
+          </div>
+        </div>
+        <div class="product-cart__items" data-cart-items></div>
+        <div class="product-cart__subtotal">
+          <span>Subtotal</span>
+          <strong data-cart-subtotal>R$ 0,00</strong>
+        </div>
+        <form class="checkout-form" data-checkout-form>
+          <p class="section-kicker">FINALIZAÇÃO LOCAL</p>
+          <div class="checkout-form__fields">
+            <label>Nome completo<input name="customerName" autocomplete="name" required /></label>
+            <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
+          </div>
+          <button class="button button--primary product-detail__cta" type="submit">Revisar pedido</button>
+          <p class="checkout-form__note">Esta demonstração não envia o pedido nem processa pagamento.</p>
+          <p class="checkout-form__confirmation" data-checkout-confirmation aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contato">
+      <div class="page-width">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html#inicio">NOVANITY<span>®</span></a>
+            <p>Vestuário e acessórios com propósito. Discrição, preparo e espírito de corpo.</p>
+            <span class="footer-brand__motto">BEYOND THE SURFACE.</span>
+          </div>
+          <div class="footer-column">
+            <h2>Atendimento</h2>
+            <span>08h às 18h · Segunda a sábado</span>
+            <span class="obfuscated-email">contato novanity.store@gmail.com</span>
+          </div>
+          <div class="footer-column">
+            <h2>Redes</h2>
+            <a href="https://www.instagram.com/novanity_____" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          </div>
+        </div>
+        <div class="footer-bottom"><span>© Novanity — Todos os direitos reservados.</span><span>FEITO COM PROPÓSITO <i>·</i> BRASIL</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

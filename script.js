@@ -19,6 +19,201 @@ if (emailContact) {
     `${decodeContactValue("bm92YW5pdHkuY29t").replace(".", " [dot] ")}`;
 }
 
+const productDetail = document.querySelector('[data-component="product-detail"]');
+if (productDetail) {
+  const colorSelect = productDetail.querySelector("[data-product-color]");
+  const sizeSelect = productDetail.querySelector("[data-product-size]");
+  const quantityInput = productDetail.querySelector("[data-product-quantity]");
+  const priceDisplay = productDetail.querySelector("[data-product-price-display]");
+  const productStatus = productDetail.querySelector("[data-product-status]");
+  const productStatusText = productDetail.querySelector("[data-product-status-text]");
+  const configMessage = productDetail.querySelector("[data-product-config-message]");
+  const addToCartButton = productDetail.querySelector("[data-add-to-cart]");
+  const cartSection = document.querySelector("[data-cart-section]");
+  const cartItemsElement = document.querySelector("[data-cart-items]");
+  const cartSubtotal = document.querySelector("[data-cart-subtotal]");
+  const checkoutForm = document.querySelector("[data-checkout-form]");
+  const checkoutConfirmation = document.querySelector("[data-checkout-confirmation]");
+
+  if (
+    colorSelect instanceof HTMLSelectElement &&
+    sizeSelect instanceof HTMLSelectElement &&
+    quantityInput instanceof HTMLInputElement &&
+    priceDisplay instanceof HTMLElement &&
+    productStatus instanceof HTMLElement &&
+    productStatusText instanceof HTMLElement &&
+    configMessage instanceof HTMLElement &&
+    addToCartButton instanceof HTMLButtonElement &&
+    cartSection instanceof HTMLElement &&
+    cartItemsElement instanceof HTMLElement &&
+    cartSubtotal instanceof HTMLElement &&
+    checkoutForm instanceof HTMLFormElement &&
+    checkoutConfirmation instanceof HTMLElement
+  ) {
+    const productName = productDetail.dataset.productName || "";
+    const productSku = productDetail.dataset.productSku || "";
+    const currency = productDetail.dataset.productCurrency || "BRL";
+    const productPriceText = productDetail.dataset.productPrice?.trim() || "";
+    const productPrice = productPriceText ? Number(productPriceText) : Number.NaN;
+    const colors = (productDetail.dataset.productColors || "")
+      .split(",")
+      .map((color) => color.trim())
+      .filter(Boolean);
+    const sizes = (productDetail.dataset.productSizes || "")
+      .split(",")
+      .map((size) => size.trim())
+      .filter(Boolean);
+    const stockText = productDetail.dataset.productStock?.trim() || "";
+    const stock = stockText ? Number(stockText) : null;
+    const hasValidPrice = Number.isFinite(productPrice) && productPrice > 0;
+    const hasValidStock = stock === null || (Number.isInteger(stock) && stock >= 0);
+    const cartItems = [];
+
+    const formatPrice = (value) =>
+      value.toLocaleString("pt-BR", { style: "currency", currency });
+    const populateSelect = (select, options, placeholder) => {
+      select.replaceChildren(new Option(placeholder, ""));
+      options.forEach((option) => select.add(new Option(option, option)));
+      select.disabled = options.length === 0;
+    };
+
+    populateSelect(colorSelect, colors, colors.length ? "Selecione uma cor" : "Cores a definir");
+    populateSelect(sizeSelect, sizes, sizes.length ? "Selecione um tamanho" : "Tamanhos a definir");
+
+    if (hasValidPrice) {
+      priceDisplay.textContent = formatPrice(productPrice);
+    }
+
+    const updatePurchaseState = () => {
+      const quantity = Number(quantityInput.value);
+      const currentCartQuantity = cartItems.reduce((total, item) => total + item.quantity, 0);
+      const validQuantity =
+        Number.isInteger(quantity) &&
+        quantity > 0 &&
+        (stock === null || currentCartQuantity + quantity <= stock);
+      const catalogReady =
+        hasValidPrice && colors.length > 0 && sizes.length > 0 && hasValidStock && stock !== 0;
+      const variantSelected = Boolean(colorSelect.value && sizeSelect.value);
+
+      addToCartButton.disabled = !catalogReady || !validQuantity || !variantSelected;
+      if (!hasValidPrice) {
+        productStatusText.textContent = "Preço ainda não cadastrado";
+        configMessage.textContent = "Informe um preço válido para liberar a compra.";
+      } else if (!hasValidStock) {
+        productStatusText.textContent = "Estoque cadastrado de forma inválida";
+        configMessage.textContent = "Revise o estoque no cadastro do produto.";
+      } else if (stock === 0) {
+        productStatusText.textContent = "Produto sem estoque";
+        configMessage.textContent = "Este produto não pode ser adicionado ao carrinho.";
+      } else if (!colors.length || !sizes.length) {
+        productStatusText.textContent = "Opções do produto ainda não cadastradas";
+        configMessage.textContent = "Cadastre as cores e os tamanhos disponíveis para liberar a compra.";
+      } else if (!validQuantity) {
+        productStatusText.textContent = "Quantidade indisponível";
+        configMessage.textContent =
+          stock === null
+            ? "Informe uma quantidade inteira maior que zero."
+            : `Você pode adicionar mais ${Math.max(stock - currentCartQuantity, 0)} unidade(s).`;
+      } else {
+        productStatusText.textContent = "Produto configurado";
+        configMessage.textContent = variantSelected
+          ? "Opções selecionadas. Adicione o produto ao carrinho para revisar o pedido."
+          : "Selecione uma cor e um tamanho para continuar.";
+      }
+
+      return catalogReady && validQuantity && variantSelected;
+    };
+
+    const renderCart = () => {
+      cartItemsElement.replaceChildren();
+      let subtotal = 0;
+
+      cartItems.forEach((item, index) => {
+        const row = document.createElement("article");
+        row.className = "product-cart__item";
+
+        const details = document.createElement("div");
+        details.className = "product-cart__item-details";
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+        const variant = document.createElement("p");
+        variant.textContent = `Ref. ${item.sku} · ${item.color} · ${item.size} · ${item.quantity} un.`;
+        details.append(name, variant);
+
+        const lineTotal = item.price * item.quantity;
+        subtotal += lineTotal;
+        const amount = document.createElement("strong");
+        amount.className = "product-cart__item-total";
+        amount.textContent = formatPrice(lineTotal);
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "product-cart__remove";
+        removeButton.type = "button";
+        removeButton.textContent = "Remover";
+        removeButton.setAttribute("aria-label", `Remover ${item.name} do carrinho`);
+        removeButton.addEventListener("click", () => {
+          cartItems.splice(index, 1);
+          renderCart();
+          updatePurchaseState();
+        });
+
+        row.append(details, amount, removeButton);
+        cartItemsElement.append(row);
+      });
+
+      cartSubtotal.textContent = formatPrice(subtotal);
+      cartSection.hidden = cartItems.length === 0;
+      checkoutConfirmation.textContent = "";
+    };
+
+    [colorSelect, sizeSelect, quantityInput].forEach((input) => {
+      input.addEventListener("change", updatePurchaseState);
+      input.addEventListener("input", updatePurchaseState);
+    });
+
+    addToCartButton.addEventListener("click", () => {
+      if (!updatePurchaseState()) return;
+
+      const quantity = Number(quantityInput.value);
+      const existingItem = cartItems.find(
+        (item) => item.color === colorSelect.value && item.size === sizeSelect.value
+      );
+      const currentCartQuantity = cartItems.reduce((total, item) => total + item.quantity, 0);
+      if (stock !== null && currentCartQuantity + quantity > stock) {
+        productStatusText.textContent = `A quantidade máxima disponível é ${stock}.`;
+        return;
+      }
+
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cartItems.push({
+          name: productName,
+          sku: productSku,
+          color: colorSelect.value,
+          size: sizeSelect.value,
+          quantity,
+          price: productPrice,
+        });
+      }
+
+      renderCart();
+      cartSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    checkoutForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!cartItems.length || !checkoutForm.reportValidity()) return;
+
+      const customerName = new FormData(checkoutForm).get("customerName");
+      checkoutConfirmation.textContent =
+        `Pré-pedido revisado para ${customerName}. Nenhum dado foi enviado e nenhuma cobrança foi processada.`;
+    });
+
+    updatePurchaseState();
+  }
+}
+
 document.addEventListener("click", (event) => {
   if (!(event.target instanceof Element)) return;
 
