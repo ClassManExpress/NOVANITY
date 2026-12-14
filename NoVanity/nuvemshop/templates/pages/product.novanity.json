@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "novanity-product": {
+      "type": "novanity-product",
+      "settings": {
+        "show_sku": true,
+        "show_description": true
+      }
+    }
+  },
+  "order": ["novanity-product"]
+}
